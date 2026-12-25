@@ -10,7 +10,7 @@ console.log("PASS Astro 首頁");
 const health = await fetch(base + "/api/health");
 assert.equal(health.status, 200);
 assert.deepEqual(await health.json(), { ok: true });
-console.log("PASS Pages Functions 與 Hono 路由");
+console.log("PASS Hono API 路由");
 
 const published = await fetch(base + "/events/jazz");
 assert.equal(published.status, 200);

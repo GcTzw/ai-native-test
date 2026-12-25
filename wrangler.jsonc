@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ai-native-test",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-01-01",
+  "keep_vars": true,
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "run_worker_first": ["/api/*", "/events/*"]
+  }
+}

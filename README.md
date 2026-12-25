@@ -4,7 +4,7 @@
 
 ## 本機驗證
 
-需要 Node.js 22 或更新版本。在專案根目錄執行下列指令。
+使用 Node.js 22.24.0（依 .node-version）。在專案根目錄執行下列指令。
 
 ```sh
 npm ci
@@ -14,6 +14,12 @@ npm run dev
 ```
 
 在啟動開發伺服器前，於忽略追蹤的 `.dev.vars` 設定 `PROBE_TOKEN`。同一值透過測試終端的環境變數提供給 `npm run verify`，才能執行寫入驗證。測試確認首頁、API、活動詳情、草稿隔離、未授權拒絕、輸入檢查及重送結果。
+
+## 已連接的 Cloudflare Workers 專案
+
+現有 Git 整合會執行 `npx wrangler deploy`。根目錄的 `wrangler.jsonc` 會先建置 Astro 靜態頁，再以 `src/worker.ts` 部署共用 Hono 路由。首次部署後，可從 Workers 專案顯示的網址確認首頁與 `/api/health`。
+
+要驗證資料庫時，在帳號內建立測試 D1 並套用 [初始 SQL](migrations/0001_prototype.sql)，再把該庫的名稱、ID 及 `DB` 綁定寫入 Workers 的 `wrangler.jsonc` 後重新部署。請使用該帳號的實際資料庫 ID。測試用 `PROBE_TOKEN` 由 Dashboard Secrets 設定，環境驗證方式同下方 Pages 的第 4 步。
 
 ## Cloudflare Pages Free
 

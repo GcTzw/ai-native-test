@@ -9,7 +9,7 @@
   },
   "type": "module",
   "dependencies": {
-    "astro": "5.18.2",
+    "astro": "7.5.3",
     "hono": "4.13.28",
     "wrangler": "4.177.0"
   },
