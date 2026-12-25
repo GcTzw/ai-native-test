@@ -9,6 +9,16 @@
   },
   "assets": {
     "directory": "./dist",
-    "run_worker_first": ["/api/*", "/events/*"]
-  }
+    "run_worker_first": [
+      "/api/*",
+      "/events/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-native-test-db",
+      "database_id": "47fbbb10-40a6-49fb-b8e6-112c8f49616b"
+    }
+  ]
 }
