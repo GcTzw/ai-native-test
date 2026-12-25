@@ -21,5 +21,5 @@ export const shows = [
     question: '無伴奏演唱的節奏從哪裡來？', answer: '歌者用呼吸、子音與低聲部的反覆音型維持節拍，整場演出由人聲完成。'
   }
 ];
-export const venue = '弦間藝文空間';
+export const venue = '文化空間';
 export const origin = 'https://ai-native-test.gctzw.workers.dev';

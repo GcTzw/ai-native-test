@@ -1,5 +1,6 @@
 ---
 import Site from '../../layouts/Site.astro';
+import Poster from '../../layouts/Poster.astro';
 import { shows, venue } from '../../program';
 export function getStaticPaths() {
   return shows.map(show => ({ params: { slug: show.slug }, props: { show } }));
@@ -11,8 +12,8 @@ const date = show.day.replaceAll('-', '.');
   <article class="wrap detail">
     <a href="/program/">←　全部活動</a>
     <div class="pair">
-      <img src={'/'+show.image+'.webp'} width="960" height="700" alt={show.title+'演出海報'} />
-      <div><div class="eyebrow">{show.genre}　／　示範場次</div>
+      <Poster image={show.image} alt={show.title + '演出海報'} priority />
+      <div class="detail-copy"><div class="eyebrow">{show.genre}　／　示範場次</div>
         <h1>{show.title}</h1>
         <p>{show.intro}</p>
         <dl>
@@ -23,7 +24,7 @@ const date = show.day.replaceAll('-', '.');
         </dl>
       </div>
     </div>
-    <section><h2>節目介紹</h2><p>{show.story}</p>
+    <section class="detail-story"><h2>節目介紹</h2><p>{show.story}</p>
       <h2>{show.question}</h2><p>{show.answer}</p>
     </section>
   </article>

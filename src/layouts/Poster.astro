@@ -1,0 +1,14 @@
+---
+const { image, alt = '', priority = false, sizes = '(min-width: 50rem) 40vw, 90vw' } = Astro.props;
+---
+<img
+  src={'/' + image + '-960.webp'}
+  srcset={'/' + image + '-480.webp 480w, /' + image + '-960.webp 960w, /' + image + '.webp 1920w'}
+  {sizes}
+  {alt}
+  width="960"
+  height="700"
+  loading={priority ? undefined : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  decoding={priority ? undefined : 'async'}
+/>

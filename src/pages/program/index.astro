@@ -1,7 +1,8 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Program from '../../layouts/Program.astro';
+import { venue } from '../../program';
 ---
-<Site title="活動資訊與演出日程" description="依爵士樂、室內樂或聲樂查找弦間的演出，查看日期、開演時間、演出長度與節目介紹。">
+<Site title="活動資訊與演出日程" description={'依爵士樂、室內樂或聲樂查找' + venue + '的演出，查看日期、開演時間、演出長度與節目介紹。'}>
   <Program />
 </Site>

@@ -1,21 +1,30 @@
 ---
 import Site from '../layouts/Site.astro';
 import Program from '../layouts/Program.astro';
-import { shows } from '../program';
+import Poster from '../layouts/Poster.astro';
+import { shows, venue } from '../program';
 const featured = shows[0];
 ---
-<Site title="爵士樂、室內樂與人聲演出" description="弦間藝文空間策劃小型音樂現場，也提供講座和商業演出的場地。瀏覽近期節目、演出時間與聆聽指南。">
-  <section class="hero"><div class="wrap feature">
-    <div class="copy">
-      <div class="eyebrow">精選演出　／　{featured.genre}</div>
-      <h1>夜色爵士<br/>三重奏</h1>
-      <p><time datetime={featured.day}>2027.03.12（五）</time> 19:30</p>
-      <a class="cta" href={'/program/'+featured.slug+'/'}>查看演出 <span>↗</span></a>
+<Site title="爵士樂、室內樂與人聲演出" description={venue + '策劃小型音樂現場，也提供講座和演出的場地。瀏覽節目日期、演出長度與聆聽指南。'}>
+  <section class="hero">
+    <div class="wrap feature">
+      <div class="copy">
+        <h1>為現場而留的<br class="wide-break" />文化空間</h1>
+        <p>從爵士樂、室內樂到無伴奏人聲，在近距離的空間裡聽見每一個聲部。</p>
+        <a class="cta" href="/program/">探索演出<span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="featured-program" href={'/program/' + featured.slug + '/'}>
+        <Poster image={featured.image} priority sizes="(min-width: 85rem) 670px, (min-width: 50rem) 51vw, 90vw" />
+        <div class="feature-caption">
+          <div><span class="eyebrow">精選演出 · {featured.genre}</span><strong>{featured.title}</strong></div>
+          <time datetime={featured.day + 'T' + featured.time + ':00+08:00'}>{featured.day.replaceAll('-', '.')}<br />{featured.time}</time>
+        </div>
+      </a>
     </div>
-    <img src="/jazz.webp" width="960" height="700" alt="橘紅圓月前蜿蜒的鋼琴琴鍵" fetchpriority="high"/>
-  </div></section>
+  </section>
   <Program home />
-  <section class="wrap about" id="about"><h2>關於弦間</h2>
-    <p>弦間藝文空間策劃爵士樂、室內樂與人聲演出，讓觀眾近距離聽見琴弓摩擦、鼓刷滑動和歌者換氣的聲音。空間也提供演講、分享會與商業演出的場地租借。</p>
+  <section class="wrap about" id="about">
+    <h2>關於{venue}</h2>
+    <p>{venue}策劃爵士樂、室內樂與人聲演出，讓觀眾近距離聽見琴弓摩擦、鼓刷滑動和歌者換氣的聲音。空間也提供演講、分享會與商業演出的場地租借。</p>
   </section>
 </Site>

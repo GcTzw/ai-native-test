@@ -4,7 +4,7 @@ const base = process.env.PROBE_BASE_URL || "http://127.0.0.1:8793";
 const token = process.env.PROBE_TOKEN;
 const page = await fetch(base);
 assert.equal(page.status, 200);
-assert.match(await page.text(), /<h1>夜色爵士/);
+assert.match(await page.text(), /<h1>為現場而留的/);
 console.log("PASS Astro 首頁");
 
 const health = await fetch(base + "/api/health");
