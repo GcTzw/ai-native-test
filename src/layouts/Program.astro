@@ -1,7 +1,6 @@
 ---
 import Poster from './Poster.astro';
-import { shows } from '../program';
-const { home = false } = Astro.props;
+const { home = false, shows } = Astro.props;
 const Heading = home ? 'h2' : 'h1';
 const EventHeading = home ? 'h3' : 'h2';
 const categories = ['全部', ...new Set(shows.map(show => show.genre))];
@@ -11,12 +10,13 @@ const categories = ['全部', ...new Set(shows.map(show => show.genre))];
     <Heading id="program-heading">{home ? '近期演出' : '活動資訊'}</Heading>
     {home && <a href="/program/">全部活動 <span aria-hidden="true">↗</span></a>}
   </div>
-  {!home && <div class="filter-bar" hidden>
+  {!home && shows.length > 0 && <div class="filter-bar" hidden>
     <div class="filters" role="group" aria-label="依演出類型篩選">
       {categories.map((label, index) => <button type="button" data-category={index === 0 ? '' : label} aria-pressed={index === 0}>{label}</button>)}
     </div>
     <p class="result-count" role="status">{shows.length} 場演出</p>
   </div>}
+  {shows.length === 0 && <p>目前沒有公開演出。</p>}
   <ul class="grid" role="list">
     {shows.map((show, index) => <li class="item" data-genre={show.genre}>
       <a href={'/program/' + show.slug + '/'}>

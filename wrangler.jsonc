@@ -1,15 +1,16 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "ai-native-test",
-  "main": "src/worker.ts",
+  "main": ".cloudflare/output/v1/workers/default/bundle/entry.mjs",
   "compatibility_date": "2026-01-01",
   "keep_vars": true,
-  "build": {
-    "command": "npm run build"
-  },
   "assets": {
-    "directory": "./dist",
+    "binding": "ASSETS",
+    "directory": "./.cloudflare/output/v1/workers/default/assets",
     "run_worker_first": [
+      "/",
+      "/program",
+      "/program/*",
       "/api/*",
       "/events/*"
     ]
@@ -20,5 +21,11 @@
       "database_name": "ai-native-test-db",
       "database_id": "47fbbb10-40a6-49fb-b8e6-112c8f49616b"
     }
+  ],
+  "build": {
+    "command": "npm run build"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
   ]
 }

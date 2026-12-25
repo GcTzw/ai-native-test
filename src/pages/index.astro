@@ -2,7 +2,10 @@
 import Site from '../layouts/Site.astro';
 import Program from '../layouts/Program.astro';
 import Poster from '../layouts/Poster.astro';
-import { shows, venue } from '../program';
+import { venue } from '../program';
+import { listEvents } from '../events';
+Astro.response.headers.set('Cache-Control', 'no-store');
+const shows = await listEvents(3);
 const featured = shows[0];
 ---
 <Site title="爵士樂、室內樂與人聲演出" description={venue + '策劃小型音樂現場，也提供講座和演出的場地。瀏覽節目日期、演出長度與聆聽指南。'}>
@@ -13,16 +16,16 @@ const featured = shows[0];
         <p>從爵士樂、室內樂到無伴奏人聲，在近距離的空間裡聽見每一個聲部。</p>
         <a class="cta" href="/program/">探索演出<span aria-hidden="true">↗</span></a>
       </div>
-      <a class="featured-program" href={'/program/' + featured.slug + '/'}>
+      {featured && <a class="featured-program" href={'/program/' + featured.slug + '/'}>
         <Poster image={featured.image} priority sizes="(min-width: 85rem) 670px, (min-width: 50rem) 51vw, 90vw" />
         <div class="feature-caption">
           <div><span class="eyebrow">精選演出 · {featured.genre}</span><strong>{featured.title}</strong></div>
           <time datetime={featured.day + 'T' + featured.time + ':00+08:00'}>{featured.day.replaceAll('-', '.')}<br />{featured.time}</time>
         </div>
-      </a>
+      </a>}
     </div>
   </section>
-  <Program home />
+  <Program home {shows} />
   <section class="wrap about" id="about">
     <h2>關於{venue}</h2>
     <p>{venue}策劃爵士樂、室內樂與人聲演出，讓觀眾近距離聽見琴弓摩擦、鼓刷滑動和歌者換氣的聲音。空間也提供演講、分享會與商業演出的場地租借。</p>

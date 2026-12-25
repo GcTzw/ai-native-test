@@ -1,11 +1,11 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Poster from '../../layouts/Poster.astro';
-import { shows, venue } from '../../program';
-export function getStaticPaths() {
-  return shows.map(show => ({ params: { slug: show.slug }, props: { show } }));
-}
-const {show} = Astro.props;
+import { venue } from '../../program';
+import { getEvent } from '../../events';
+Astro.response.headers.set('Cache-Control', 'no-store');
+const show = await getEvent(Astro.params.slug ?? '');
+if (!show) return new Response('找不到此演出', { status: 404 });
 const date = show.day.replaceAll('-', '.');
 ---
 <Site title={show.title + '｜' + date} description={show.intro + date + ' ' + show.time + ' 開演，約 ' + show.minutes + ' 分鐘。'} image={show.image} show={show}>
@@ -13,19 +13,19 @@ const date = show.day.replaceAll('-', '.');
     <a href="/program/">←　全部活動</a>
     <div class="pair">
       <Poster image={show.image} alt={show.title + '演出海報'} priority />
-      <div class="detail-copy"><div class="eyebrow">{show.genre}　／　示範場次</div>
+      <div class="detail-copy"><div class="eyebrow">{show.genre}{show.is_demo ? '　／　示範場次' : ''}</div>
         <h1>{show.title}</h1>
         <p>{show.intro}</p>
         <dl>
           <dt>開演</dt><dd><time datetime={show.day+'T'+show.time+':00+08:00'}>{date}（{show.week}）{show.time}</time> 台灣時間</dd>
           <dt>長度</dt><dd>約 {show.minutes} 分鐘</dd>
           <dt>場地</dt><dd>{venue}</dd>
-          <dt>票務</dt><dd>示範場次，尚未開放報名</dd>
+          <dt>票務</dt><dd>{show.ticketUrl ? <a href={show.ticketUrl}>前往報名</a> : show.is_demo ? '示範場次，尚未開放報名' : '尚未開放報名'}</dd>
         </dl>
       </div>
     </div>
     <section class="detail-story"><h2>節目介紹</h2><p>{show.story}</p>
-      <h2>{show.question}</h2><p>{show.answer}</p>
+      {show.question && show.answer && <><h2>{show.question}</h2><p>{show.answer}</p></>}
     </section>
   </article>
 </Site>

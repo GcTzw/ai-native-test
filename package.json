@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "scripts": {
     "build": "astro build",
-    "dev": "wrangler pages dev dist --d1 DB=00000000-0000-4000-8000-000000000001 --ip 127.0.0.1 --port 8793",
-    "db:migrate:local": "wrangler d1 migrations apply arts-feasibility --config wrangler.local.jsonc --local",
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8793",
+    "db:migrate:local": "wrangler d1 migrations apply ai-native-test-db --local",
     "verify": "node verify.mjs"
   },
   "type": "module",
   "dependencies": {
+    "@astrojs/cloudflare": "15.0.0",
     "astro": "7.5.3",
     "hono": "4.13.28",
     "wrangler": "4.177.0"

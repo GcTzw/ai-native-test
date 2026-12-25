@@ -5,3 +5,5 @@ dist/
 .functions-build/
 .env*
 .dev.vars*
+
+.cloudflare/

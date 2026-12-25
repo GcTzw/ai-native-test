@@ -8,7 +8,7 @@ const pageSchema = {
   '@type': show || Astro.url.pathname === '/' ? 'WebPage' : 'CollectionPage',
   name: title, description, url, inLanguage: 'zh-Hant', image: poster,
   isPartOf: { '@type': 'WebSite', name: venue, url: origin },
-  ...(show && { mainEntity: { '@type':'Question', name:show.question,
+  ...(show?.question && show?.answer && { mainEntity: { '@type':'Question', name:show.question,
     acceptedAnswer:{ '@type':'Answer', text:show.answer } } })
 };
 const schema = {
