@@ -1,0 +1,41 @@
+---
+import { venue, origin } from '../program';
+import '../site.css';
+const { title, description, image = 'jazz', show } = Astro.props;
+const url = new URL(Astro.url.pathname, origin).href;
+const poster = origin + '/' + image + '.webp';
+const schema = {
+  '@context': 'https://schema.org', '@type': show ? 'WebPage' : 'CollectionPage',
+  name: title, description, url, inLanguage: 'zh-Hant', image: poster,
+  isPartOf: { '@type': 'WebSite', name: venue, url: origin },
+  ...(show && { mainEntity: { '@type':'Question', name:show.question,
+    acceptedAnswer:{ '@type':'Answer', text:show.answer } } })
+};
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}｜{venue}</title>
+  <meta name="robots" content="noindex,follow" />
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url} />
+  <meta property="og:title" content={title} />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={poster} />
+  <meta property="og:url" content={url} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<','\\u003c')} />
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="/" aria-label={venue + '首頁'}><i></i>弦間<span>藝文空間</span></a>
+  <nav><a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>首頁</a>
+  <a href="/program/" aria-current={Astro.url.pathname.startsWith('/program/') ? 'page' : undefined}>活動資訊</a>
+  <a href="/#about">關於空間</a></nav>
+</div></header>
+<main><slot /></main>
+<footer class="wrap">弦間藝文空間　·　示範網站，場次與票務資訊僅供預覽。</footer>
+</body></html>

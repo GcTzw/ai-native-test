@@ -1,0 +1,30 @@
+---
+import Site from '../../layouts/Site.astro';
+import { shows, venue } from '../../program';
+export function getStaticPaths() {
+  return shows.map(show => ({ params: { slug: show.slug }, props: { show } }));
+}
+const {show} = Astro.props;
+const date = show.day.replaceAll('-', '.');
+---
+<Site title={show.title + '｜' + date} description={show.intro + date + ' ' + show.time + ' 開演，約 ' + show.minutes + ' 分鐘。'} image={show.image} show={show}>
+  <article class="wrap detail">
+    <a href="/program/">←　全部活動</a>
+    <div class="pair">
+      <img src={'/'+show.image+'.webp'} width="960" height="700" alt={show.title+'演出海報'} />
+      <div><div class="eyebrow">{show.genre}　／　示範場次</div>
+        <h1>{show.title}</h1>
+        <p>{show.intro}</p>
+        <dl>
+          <dt>開演</dt><dd><time datetime={show.day+'T'+show.time+':00+08:00'}>{date}（{show.week}）{show.time}</time> 台灣時間</dd>
+          <dt>長度</dt><dd>約 {show.minutes} 分鐘</dd>
+          <dt>場地</dt><dd>{venue}</dd>
+          <dt>票務</dt><dd>示範場次，尚未開放報名</dd>
+        </dl>
+      </div>
+    </div>
+    <section><h2>節目介紹</h2><p>{show.story}</p>
+      <h2>{show.question}</h2><p>{show.answer}</p>
+    </section>
+  </article>
+</Site>

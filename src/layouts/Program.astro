@@ -1,0 +1,29 @@
+---
+import { shows } from '../program';
+const { home = false } = Astro.props;
+const Heading = home ? 'h2' : 'h1';
+---
+<section class="wrap listing">
+  <div class="heading"><Heading>{home ? '近期演出' : '活動資訊'}</Heading>
+  {home && <a href="/program/">全部活動　↗</a>}</div>
+  {!home && <div class="filters" aria-label="依類型篩選">
+    {['全部', ...shows.map(s => s.genre)].map((label,i) => <button aria-pressed={i===0}>{label}</button>)}
+  </div>}
+  <div class="grid">
+    {shows.map(s => <a class="item" data-genre={s.genre} href={'/program/'+s.slug+'/'}>
+      <img src={'/'+s.image+'.webp'} width="960" height="700" alt="" />
+      <div class="meta"><time datetime={s.day}>{s.day.replaceAll('-','.')}（{s.week}）</time>{s.genre}</div>
+      <div class="name">{s.title}<span aria-hidden="true">↗</span></div>
+      <p>{s.intro}</p>
+    </a>)}
+  </div>
+</section>
+<script>
+  const filters = document.querySelectorAll('.filters button');
+  filters.forEach((button, index) => button.addEventListener('click', () => {
+    filters.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    document.querySelectorAll<HTMLElement>('.item').forEach(item => {
+      item.hidden = index !== 0 && item.dataset.genre !== button.textContent;
+    });
+  }));
+</script>
